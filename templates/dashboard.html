@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Face Recognition Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <h1>FACE RECOGNITION ADMIN</h1>
+    <nav>
+        <a href="/users">Manage Users</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>Total Attempts</h3>
+        <p>{{ total }}</p>
+    </div>
+    <div class="stat-card matched">
+        <h3>Matched</h3>
+        <p>{{ matched }}</p>
+    </div>
+    <div class="stat-card unmatched">
+        <h3>Unmatched</h3>
+        <p>{{ unmatched }}</p>
+    </div>
+</div>
+
+<h2>Recent Recognition Attempts</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Log ID</th>
+        <th>Timestamp</th>
+        <th>Result</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for log in recent_logs %}
+        <tr>
+            <td>{{ log.logId }}</td>
+            <td>{{ log.timestamp }}</td>
+            <td>
+                {% if log.result.lower() == "matched" %}
+                    <span class="badge matched">Matched</span>
+                {% else %}
+                    <span class="badge unmatched">Unmatched</span>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>
